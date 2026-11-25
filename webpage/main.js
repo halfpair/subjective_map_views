@@ -797,93 +797,94 @@ class Renderer
 
   render(reduced)
   {
-    // let map = this.frame.getElementsByClassName("map")[0];
-    // map.width = parseInt(this.frame.style.width);
-    // map.height = parseInt(this.frame.style.height);
-    // let select_projection = this.frame.getElementsByClassName("select_projection")[0];
-    // projector = projectors.filter((prj) => { return prj.key == select_projection.value; })[0];
-    // projector.setSize(map.width, map.height);
-    // let context = map.getContext("2d");
+    return;
+    let map = this.frame.getElementsByClassName("map")[0];
+    map.width = parseInt(this.frame.style.width);
+    map.height = parseInt(this.frame.style.height);
+    let select_projection = this.frame.getElementsByClassName("select_projection")[0];
+    projector = projectors.filter((prj) => { return prj.key == select_projection.value; })[0];
+    projector.setSize(map.width, map.height);
+    let context = map.getContext("2d");
   
-    // projector.drawPassepartout(context);
+    projector.drawPassepartout(context);
   
-    // let select_image = this.frame.getElementsByClassName("select_image")[0];
-    // projector.drawPixelMap(context, image_datas.filter(function(image_data){return image_data.key == select_image.value;})[0].data, reduced);
+    let select_image = this.frame.getElementsByClassName("select_image")[0];
+    projector.drawPixelMap(context, image_datas.filter(function(image_data){return image_data.key == select_image.value;})[0].data, reduced);
   
-    // let overlay = renderer.frame.getElementsByClassName("overlay")[0];
-    // if (overlay.checked && background_image.loaded)
-    // {
-    //   let overlay_alpha = renderer.frame.getElementsByClassName("overlay_alpha")[0];
-    //   let alpha = overlay_alpha.value / 255.0;
-    //   context.globalAlpha = 1.0 - alpha;
-    //   context.drawImage(background_image.image, 0, 0, map.width, map.height);
-    //   context.globalAlpha = alpha;
-    // }
+    let overlay = renderer.frame.getElementsByClassName("overlay")[0];
+    if (overlay.checked && background_image.loaded)
+    {
+      let overlay_alpha = renderer.frame.getElementsByClassName("overlay_alpha")[0];
+      let alpha = overlay_alpha.value / 255.0;
+      context.globalAlpha = 1.0 - alpha;
+      context.drawImage(background_image.image, 0, 0, map.width, map.height);
+      context.globalAlpha = alpha;
+    }
   
-    // let graticule = renderer.frame.getElementsByClassName("graticule")[0];
-    // if (graticule.checked)
-    // {
-    //   context.lineWidth = 0.5;
-    //   let color_graticule = renderer.frame.getElementsByClassName("color_graticule")[0];
-    //   context.strokeStyle = color_graticule.value;
-    //   context.beginPath();
-    //   for (const polygon of graticule_data.polygons)
-    //     drawPolygon(context, polygon, reduced);
-    //   context.stroke();
-    // }
+    let graticule = renderer.frame.getElementsByClassName("graticule")[0];
+    if (graticule.checked)
+    {
+      context.lineWidth = 0.5;
+      let color_graticule = renderer.frame.getElementsByClassName("color_graticule")[0];
+      context.strokeStyle = color_graticule.value;
+      context.beginPath();
+      for (const polygon of graticule_data.polygons)
+        drawPolygon(context, polygon, reduced);
+      context.stroke();
+    }
   
-    // let boundaries = renderer.frame.getElementsByClassName("boundaries")[0];
-    // if (boundaries.checked)
-    // {
-    //   context.lineWidth = 1;
-    //   let color_boundaries = renderer.frame.getElementsByClassName("color_boundaries")[0];
-    //   context.strokeStyle = color_boundaries.value;
-    //   context.beginPath();
-    //   if (reduced)
-    //     for (const polygon of map_data.polygons)
-    //       drawPolygon(context, polygon, false);
-    //   else
-    //     for (const polygon of map_data_fine.polygons)
-    //       drawPolygon(context, polygon, false);
-    //   context.stroke ();
-    // }
+    let boundaries = renderer.frame.getElementsByClassName("boundaries")[0];
+    if (boundaries.checked)
+    {
+      context.lineWidth = 1;
+      let color_boundaries = renderer.frame.getElementsByClassName("color_boundaries")[0];
+      context.strokeStyle = color_boundaries.value;
+      context.beginPath();
+      if (reduced)
+        for (const polygon of map_data.polygons)
+          drawPolygon(context, polygon, false);
+      else
+        for (const polygon of map_data_fine.polygons)
+          drawPolygon(context, polygon, false);
+      context.stroke ();
+    }
   
-    // let distances = renderer.frame.getElementsByClassName("distances")[0];
-    // let beeline_start = renderer.frame.getElementsByClassName("beeline_start")[0];
-    // if (distances.checked && beeline_start.value in city_data.data)
-    // {
-    //   context.lineWidth = 0.5;
-    //   let color_distances = renderer.frame.getElementsByClassName("color_distances")[0];
-    //   context.strokeStyle = color_distances.value;
-    //   let city_coord = city_data.data[beeline_start.value];
-    //   let city_trafo = new Transformator();
-    //   city_trafo.setRotMat(matMulMat(getRotMatY(city_coord.a), getRotMatX(-city_coord.b)));
-    //   context.beginPath();
-    //   let speedup_level = reduced ? 5 : 1;
-    //   for (const polygon of distance_data.polygons)
-    //   {
-    //     let trafo_poly = polygon.filter((v, idx) => { return idx % speedup_level == 0; }).map(function(pt_xyz){ return city_trafo.transformPoint(pt_xyz); });
-    //     drawPolygon(context, trafo_poly, false);
-    //   }
-    //   context.stroke();
-    // }
+    let distances = renderer.frame.getElementsByClassName("distances")[0];
+    let beeline_start = renderer.frame.getElementsByClassName("beeline_start")[0];
+    if (distances.checked && beeline_start.value in city_data.data)
+    {
+      context.lineWidth = 0.5;
+      let color_distances = renderer.frame.getElementsByClassName("color_distances")[0];
+      context.strokeStyle = color_distances.value;
+      let city_coord = city_data.data[beeline_start.value];
+      let city_trafo = new Transformator();
+      city_trafo.setRotMat(matMulMat(getRotMatY(city_coord.a), getRotMatX(-city_coord.b)));
+      context.beginPath();
+      let speedup_level = reduced ? 5 : 1;
+      for (const polygon of distance_data.polygons)
+      {
+        let trafo_poly = polygon.filter((v, idx) => { return idx % speedup_level == 0; }).map(function(pt_xyz){ return city_trafo.transformPoint(pt_xyz); });
+        drawPolygon(context, trafo_poly, false);
+      }
+      context.stroke();
+    }
   
-    // let beeline_end = renderer.frame.getElementsByClassName("beeline_end")[0];
-    // if (beeline_start.value in city_data.data && beeline_end.value in city_data.data)
-    // {
-    //   let gcsd = getGreatCircleSegmentData(city_data.data[beeline_start.value], city_data.data[beeline_end.value]);
-    //   let step_width = Math.PI / 180.0;
-    //   step_width *= reduced ? 5 : 1;
-    //   let polygon = [];
-    //   for (let beta = 0.0; beta <= gcsd.phi; beta += step_width)
-    //     polygon.push(getGreatCircleSegmentPoint(gcsd, beta));
-    //   context.lineWidth = 1.0;
-    //   let color_beeline = renderer.frame.getElementsByClassName("color_beeline")[0];
-    //   context.strokeStyle = color_beeline.value;
-    //   context.beginPath();
-    //   drawPolygon(context, polygon, false);
-    //   context.stroke();
-    // }
+    let beeline_end = renderer.frame.getElementsByClassName("beeline_end")[0];
+    if (beeline_start.value in city_data.data && beeline_end.value in city_data.data)
+    {
+      let gcsd = getGreatCircleSegmentData(city_data.data[beeline_start.value], city_data.data[beeline_end.value]);
+      let step_width = Math.PI / 180.0;
+      step_width *= reduced ? 5 : 1;
+      let polygon = [];
+      for (let beta = 0.0; beta <= gcsd.phi; beta += step_width)
+        polygon.push(getGreatCircleSegmentPoint(gcsd, beta));
+      context.lineWidth = 1.0;
+      let color_beeline = renderer.frame.getElementsByClassName("color_beeline")[0];
+      context.strokeStyle = color_beeline.value;
+      context.beginPath();
+      drawPolygon(context, polygon, false);
+      context.stroke();
+    }
   }
 }
 
@@ -1104,7 +1105,7 @@ function runWebGL()
   `;
   const fs_source = `
     void main() {
-      gl_FragColor = vec4(0.0, 1.0, 1.0, 1.0);
+      gl_FragColor = vec4(0.0, 0.0, 1.0, 1.0);
     }
   `;
 
@@ -1125,4 +1126,5 @@ function runWebGL()
   drawScene(webgl, program_info, buffers);
 }
 
-window.onload = runWebGL; //runCanvasAPI;
+// window.onload = runCanvasAPI;
+window.onload = runWebGL;
