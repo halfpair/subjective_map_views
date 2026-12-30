@@ -286,7 +286,8 @@ function createDistanceData()
 var image_datas = [{loaded: false, data: null, key: "none", name: "None", src: "", preselected: false},
                    {loaded: false, data: null, key: "base", name: "Base", src: "./data/map_base.jpg", preselected: false},
                    {loaded: false, data: null, key: "color", name: "Color", src: "./data/map_color.jpg", preselected: true},
-                   {loaded: false, data: null, key: "shape", name: "Shape", src: "./data/map_shape.png", preselected: false}];
+                   {loaded: false, data: null, key: "shape", name: "Shape", src: "./data/map_shape.png", preselected: false},
+                   {loaded: false, data: null, key: "altitude", name: "Altitude", src: "./data/map_altitude.jpg", preselected: false}];
 
 class BaseProjector
 {
